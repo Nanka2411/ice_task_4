@@ -1,49 +1,41 @@
 import java.util.Scanner;
-
 public class Main {
     public static void main(String[] args) {
-
         Scanner scanner = new Scanner(System.in);
-        Series series = new Series();
-        int option;
 
-        System.out.println("LATEST SERIES - 2025");
-        System.out.println("*****************************************");
-        System.out.println("Enter 1 to launch menu or any other key to exit.");
 
-        while (true) {
-            System.out.println();
-            System.out.print("""
-                    (1) Capture a new series
-                    (2) Search for the series
-                    (3) Update series age restriction
-                    (4) Delete a series
-                    (5) Print series report - 2025
-                    (6) Exit Application
-                    """);
-            System.out.print("Please select one of the following menu items: ");
+        int rounds = 5;
+        String playerName;
 
-            option = scanner.nextInt();
 
-            if (option == 1) {
-                series.captureANewSeries();
-            } else if (option == 2) {
-                series.searchSeries();
-            } else if (option == 3) {
-                series.updateSeries();
-            } else if (option == 4) {
-                series.deleteSeries();
-            } else if (option == 5) {
-                series.seriesReport();
-            } else if (option == 6) {
-                series.exitApp();
-                break; // exit loop
-            } else {
-                System.out.println("Invalid option. Please try again.");
-            }
+        System.out.println("Welcome to the Dice Roller Game!");
+        System.out.print("Enter your name: ");
+        playerName = scanner.nextLine();
 
+
+        // Creates the players
+        Player player1 = new HumanPlayer(playerName);
+        Player player2 = new AIPlayer("Computer", rounds);
+
+        // Creates the dice with (6 sides)
+        Dice dice = new Dice(6);
+
+        // Creates the game
+        DiceGame game = new DiceGame(player1, player2, dice, rounds);
+
+        // Play game
+        for (int round = 0; round < rounds; round++) {
+            System.out.println("\nPress Enter to roll dice for round " + (round + 1));
+            scanner.nextLine();
+
+            game.playRound(round);
+
+            // Print results for that round
+            game.printRoundResult(round);
         }
 
+        // Prints out final report
+        game.printFinalReport();
 
         scanner.close();
     }
